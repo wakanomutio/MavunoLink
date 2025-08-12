@@ -1,0 +1,22 @@
+<!-- templates/marketplace/product_detail.html -->
+ {% load static %}
+
+{% extends "base.html" %}
+{% block title %}Product Details | MavunoLink{% endblock %}
+
+{% block content %}
+<section style="padding: 3rem 2rem; max-width: 800px; margin: auto;">
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+    <img src="{{ product.image.url }}" alt="{{ product.name }}" style="flex: 1; max-width: 100%; border-radius: 10px; max-height: 400px; object-fit: cover;">
+    <div style="flex: 2;">
+      <h2 style="color: #2e7d32;">{{ product.name }}</h2>
+      <p><strong>Price:</strong> KES {{ product.price }}</p>
+      <p><strong>Dealer:</strong> {{ product.dealer }}</p>
+      <p><strong>Stock:</strong> {{ product.stock }} units</p>
+      <p><strong>Description:</strong></p>
+      <p>{{ product.description }}</p>
+      <a href="{% url 'marketplace:index' %}" style="display: inline-block; margin-top: 1rem; padding: 0.6rem 1.2rem; background: #1b5e20; color: white; text-decoration: none; border-radius: 8px;">Back to Marketplace</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

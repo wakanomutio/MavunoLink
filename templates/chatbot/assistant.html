@@ -1,0 +1,25 @@
+<!-- templates/chatbot/assistant.html -->
+ {% load static %}
+
+{% extends "base.html" %}
+{% block title %}Agro Assistant | MavunoLink{% endblock %}
+
+{% block content %}
+<section style="padding: 3rem 2rem; max-width: 800px; margin: auto;">
+  <h2 style="text-align: center; color: #1b5e20;">Ask Agro Assistant</h2>
+  <form method="POST" style="margin-top: 2rem;">
+    {% csrf_token %}
+    <textarea name="question" rows="4" placeholder="Ask any crop-related question..." required
+              style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+    <button type="submit"
+            style="margin-top: 1rem; background-color: #1b5e20; color: white; padding: 0.7rem 2rem; border: none; border-radius: 8px;">Ask</button>
+  </form>
+
+  {% if answer %}
+  <div style="margin-top: 2rem; background-color: #f1f8e9; padding: 1rem; border-radius: 10px;">
+    <h3>Assistant's Answer:</h3>
+    <p>{{ answer }}</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

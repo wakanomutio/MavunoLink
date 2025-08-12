@@ -1,0 +1,25 @@
+<!-- templates/verification/flag_product.html -->
+ {% load static %}
+
+{% extends "base.html" %}
+{% block title %}Flag Product | MavunoLink{% endblock %}
+
+{% block content %}
+<section style="padding: 3rem 2rem; max-width: 600px; margin: auto;">
+  <h2 style="text-align: center; color: #d32f2f;">Report Counterfeit Product</h2>
+  <form method="POST" style="margin-top: 2rem;">
+    {% csrf_token %}
+    <input type="text" name="product_name" placeholder="Product Name" required
+           style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 1rem;">
+    <input type="text" name="code" placeholder="Product Code / Barcode" required
+           style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 1rem;">
+    <textarea name="reason" rows="4" placeholder="Explain why you are flagging this product" required
+              style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+    <button type="submit" style="margin-top: 1rem; padding: 0.7rem 2rem; background-color: #c62828; color: white; border: none; border-radius: 8px;">Submit Report</button>
+  </form>
+
+  {% if message %}
+  <p style="margin-top: 1rem; color: green; text-align: center;">{{ message }}</p>
+  {% endif %}
+</section>
+{% endblock %}

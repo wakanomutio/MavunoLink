@@ -1,0 +1,35 @@
+<!-- templates/index.html -->
+ 
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home | MavunoLink{% endblock %}
+
+{% block content %}
+<section style="padding: 4rem 2rem; text-align: center; background: linear-gradient(to right, #66bb6a, #a5d6a7); color: white;">
+  <h1 style="font-size: 2.8rem; margin-bottom: 1rem;">Welcome to MavunoLink</h1>
+  <p style="font-size: 1.2rem; max-width: 700px; margin: auto;">Empowering farmers and agro-dealers through smart technology, verified inputs, and a reliable marketplace ecosystem.</p>
+  <div style="margin-top: 2rem;">
+    <a href="{% url 'accounts:register' %}" style="background: white; color: #2e7d32; padding: 0.75rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: bold; margin: 0 0.5rem;">Get Started</a>
+    <a href="{% url 'marketplace:home' %}" style="background: white; color: #2e7d32; padding: 0.75rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: bold; margin: 0 0.5rem;">Visit Marketplace</a>
+  </div>
+</section>
+
+<section style="padding: 3rem 2rem; max-width: 1000px; margin: auto; text-align: center;">
+  <h2 style="color: #2e7d32; margin-bottom: 2rem;">Why Choose MavunoLink?</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <h3>🔍 Verified Inputs</h3>
+      <p>Check product authenticity to avoid counterfeits.</p>
+    </div>
+    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <h3>🛒 Smart Marketplace</h3>
+      <p>Buy and sell farm inputs and outputs with ease.</p>
+    </div>
+    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <h3>📊 Reports & Reviews</h3>
+      <p>Share feedback and help maintain transparency.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

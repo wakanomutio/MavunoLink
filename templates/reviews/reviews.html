@@ -1,0 +1,45 @@
+<!-- templates/reviews/reviews.html -->
+ {% extends "base.html" %}
+ {% load static %}
+
+
+{% block title %}Product Reviews | MavunoLink{% endblock %}
+
+{% block content %}
+<section style="padding: 3rem 2rem; max-width: 800px; margin: auto;">
+  <h2 style="text-align: center; color: #1b5e20;">User Reviews</h2>
+
+  {% for review in reviews %}
+  <div style="background: #fff; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 0 5px rgba(0,0,0,0.1);">
+    <p><strong>{{ review.username }}</strong> rated <strong>{{ review.product }}</strong>:</p>
+    <p>⭐ {{ review.rating }} / 5</p>
+    <p><em>{{ review.comment }}</em></p>
+    <small>Posted on {{ review.date_posted }}</small>
+  </div>
+  {% empty %}
+  <p>No reviews yet.</p>
+  {% endfor %}
+
+  <hr style="margin: 2rem 0;">
+
+  <h3>Leave a Review</h3>
+  <form method="POST">
+    {% csrf_token %}
+    <input type="text" name="product" placeholder="Product Name" required
+           style="width: 100%; margin-bottom: 1rem; padding: 0.7rem; border-radius: 8px; border: 1px solid #ccc;">
+    <select name="rating" required
+            style="width: 100%; margin-bottom: 1rem; padding: 0.7rem; border-radius: 8px; border: 1px solid #ccc;">
+      <option value="">Rating</option>
+      <option value="1">⭐ 1</option>
+      <option value="2">⭐ 2</option>
+      <option value="3">⭐ 3</option>
+      <option value="4">⭐ 4</option>
+      <option value="5">⭐ 5</option>
+    </select>
+    <textarea name="comment" rows="4" placeholder="Write your review here..." required
+              style="width: 100%; margin-bottom: 1rem; padding: 0.7rem; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+    <button type="submit"
+            style="background-color: #1b5e20; color: white; padding: 0.7rem 2rem; border: none; border-radius: 8px;">Submit Review</button>
+  </form>
+</section>
+{% endblock %}
